@@ -7,5 +7,15 @@ Content-Type: application/json
     "telefone": "11999999999"
 }
 
-###Coiso do GET
+###Verificar lista de alunos
 GET http://localhost/sistema-franquia/alunos
+
+### Cadastrar professor
+POST http://localhost/sistema-franquia/professores
+Content-Type: application/json
+
+{
+    "nome": "João Oliveira",
+    "email": "joao@email.com",
+    "telefone": "11988887777"
+}
