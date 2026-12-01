@@ -5,21 +5,28 @@ class AlunoController {
 
     public function cadastrar() {
 
-        // Recebe os dados enviados pelo frontend (decode transforma os dados json em um array PHP)
-       $dados = json_decode(file_get_contents('php://input'), true);
+        // Recebe os dados enviados pelo frontend
+        $dados = json_decode(file_get_contents('php://input'), true);
 
-        
+        // Verifica se o JSON foi recebido corretamente
+        if (!is_array($dados)) {
 
-        //$conteudo = file_get_contents('php://input');
+            http_response_code(400);
 
-        //var_dump($conteudo);
+            echo json_encode([
+                'erro' => 'Os dados enviados são inválidos.'
+            ]);
 
-        // Verifica se os campos obrigatórios foram enviados (esses campos são de exemplo, devem ser trocados dps pelos exigidos nas tabelas do BD)
+            return;
+        }
+
+        // Verifica se os campos obrigatórios foram enviados
         if (
             empty($dados['nome']) ||
             empty($dados['email']) ||
             empty($dados['telefone'])
         ) {
+
             http_response_code(400);
 
             echo json_encode([
@@ -29,26 +36,42 @@ class AlunoController {
             return;
         }
 
+        // Verifica se o e-mail possui formato válido
+        if (!filter_var($dados['email'], FILTER_VALIDATE_EMAIL)) {
+
+            http_response_code(400);
+
+            echo json_encode([
+                'erro' => 'Informe um e-mail válido.'
+            ]);
+
+            return;
+        }
+
         // Dados recebidos e validados
+            // Dados recebidos e validados
+        http_response_code(200); //Informa que a requisição foi bem sucedida (trocar para 201 quando tivermos o bd)
+
         echo json_encode([
+            'sucesso' => true,
             'mensagem' => 'Dados do aluno recebidos e validados!',
             'aluno' => $dados
         ]);
-
     }
 
-public function listar() {
+    public function listar() {
 
-    // Por enquanto, não temos acesso ao banco de dados.
-    $alunos = [];
+        // Por enquanto, não temos acesso ao banco de dados.
+        $alunos = [];
 
-    echo json_encode([
-        'mensagem' => 'Lista de alunos consultada!',
-        'total' => count($alunos),
-        'alunos' => $alunos
-    ]);
+        http_response_code(200);
+        echo json_encode([
+            'mensagem' => 'Lista de alunos consultada!',
+            'total' => count($alunos),
+            'alunos' => $alunos
+        ]);
 
-}
+    }
 
 }
 
