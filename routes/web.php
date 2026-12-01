@@ -29,6 +29,21 @@ elseif ($metodo === 'GET' && $caminho === '/alunos') {
 
 }
 
+// Consultar aluno específico
+elseif ($metodo === 'GET' && preg_match('/^\/alunos\/(\d+)$/', $caminho, $matches)) {
+    $controller->consultar($matches[1]);
+}
+
+// Atualizar aluno
+elseif ($metodo === 'PUT' && preg_match('/^\/alunos\/(\d+)$/', $caminho, $matches)) {
+    $controller->atualizar($matches[1]);
+}
+
+// Excluir aluno
+elseif ($metodo === 'DELETE' && preg_match('/^\/alunos\/(\d+)$/', $caminho, $matches)) {
+    $controller->excluir($matches[1]);
+}
+
 // Cadastrar professor
 elseif ($metodo === 'POST' && $caminho === '/professores') {
     $professorController->cadastrar();
