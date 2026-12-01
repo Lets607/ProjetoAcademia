@@ -1,0 +1,11 @@
+POST http://localhost/sistema-franquia/alunos
+Content-Type: application/json
+
+{
+    "nome": "Maria Silva",
+    "email": "maria@email.com",
+    "telefone": "11999999999"
+}
+
+###Coiso do GET
+GET http://localhost/sistema-franquia/alunos
