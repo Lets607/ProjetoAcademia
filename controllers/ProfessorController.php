@@ -32,7 +32,7 @@ class ProfessorController {
             return;
         }
 
-        // Verifica se o email possui formato válido
+        // Verifica se o email tem um formato válido
         if (!filter_var($dados['email'], FILTER_VALIDATE_EMAIL)) {
             http_response_code(400);
             echo json_encode([
