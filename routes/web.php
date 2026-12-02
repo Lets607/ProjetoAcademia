@@ -7,7 +7,7 @@ require_once __DIR__ . '/../controllers/ProfessorController.php';
 $metodo = $_SERVER['REQUEST_METHOD'];
 $caminho = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 
-$base = '/sistema-franquia';
+$base = '/ProjetoAcademia';
 
 if (strpos($caminho, $base) === 0) {
     $caminho = substr($caminho, strlen($base));
@@ -49,15 +49,22 @@ elseif ($metodo === 'POST' && $caminho === '/professores') {
     $professorController->cadastrar();
 }
 
-// Caso rota não encontrada
-else {
-
-    http_response_code(404);
-
-    echo json_encode([
-        'erro' => 'Rota não encontrada'
-    ]);
-
+// Listar professores
+elseif ($metodo === 'GET' && $caminho === '/professores') {
+    $professorController->listar();
 }
 
-?>
+// Consultar professor específico
+elseif ($metodo === 'GET' && preg_match('/^\/professores\/(\d+)$/', $caminho, $matches)) {
+    $professorController->consultar($matches[1]);
+}
+
+// Atualizar professor
+elseif ($metodo === 'PUT' && preg_match('/^\/professores\/(\d+)$/', $caminho, $matches)) {
+    $professorController->atualizar($matches[1]);
+}
+
+// Excluir professor
+elseif ($metodo === 'DELETE' && preg_match('/^\/professores\/(\d+)$/', $caminho, $matches)) {
+    $professorController->excluir($matches[1]);
+}
