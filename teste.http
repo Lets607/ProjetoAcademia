@@ -1,4 +1,4 @@
-POST http://localhost/sistema-franquia/alunos
+POST http://localhost/ProjetoAcademia/alunos
 Content-Type: application/json
 
 {
@@ -8,13 +8,13 @@ Content-Type: application/json
 }
 
 ###Verificar lista de alunos
-GET http://localhost/sistema-franquia/alunos
+GET http://localhost/ProjetoAcademia/alunos
 
 ### Consultar aluno
-GET http://localhost/sistema-franquia/alunos/1
+GET http://localhost/ProjetoAcademia/alunos/1
 
 ### Atualizar aluno
-PUT http://localhost/sistema-franquia/alunos/1
+PUT http://localhost/ProjetoAcademia/alunos/1
 Content-Type: application/json
 
 {
@@ -24,11 +24,11 @@ Content-Type: application/json
 }
 
 ### Excluir aluno
-DELETE http://localhost/sistema-franquia/alunos/1
+DELETE http://localhost/ProjetoAcademia/alunos/1
 
 
 ### Cadastrar professor
-POST http://localhost/sistema-franquia/professores
+POST http://localhost/ProjetoAcademia/professores
 Content-Type: application/json
 
 {
@@ -36,3 +36,22 @@ Content-Type: application/json
     "email": "joao@email.com",
     "telefone": "11988887777"
 }
+
+### Listar professores
+GET http://localhost/ProjetoAcademia/professores
+
+### Consultar professor
+GET http://localhost/ProjetoAcademia/professores/1
+
+### Atualizar professor
+PUT http://localhost/ProjetoAcademia/professores/1
+Content-Type: application/json
+
+{
+    "nome": "João Oliveira",
+    "email": "joao.novo@email.com",
+    "telefone": "11977776666"
+}
+
+### Excluir professor
+DELETE http://localhost/ProjetoAcademia/professores/1
