@@ -227,3 +227,78 @@ DELETE http://localhost/ProjetoAcademia/aulas/1
 
 ### Testar exclusão com ID inválido
 DELETE http://localhost/ProjetoAcademia/aulas/abc
+
+
+
+### Cadastrar agendamento
+POST http://localhost/ProjetoAcademia/agendamentos
+Content-Type: application/json
+
+{
+    "aula_id": 1,
+    "observacoes": "Primeiro agendamento de teste"
+}
+
+### Testar cadastro sem aula_id
+POST http://localhost/ProjetoAcademia/agendamentos
+Content-Type: application/json
+
+{
+    "observacoes": "Agendamento sem aula"
+}
+
+### Testar cadastro com aula_id inválido
+POST http://localhost/ProjetoAcademia/agendamentos
+Content-Type: application/json
+
+{
+    "aula_id": 0,
+    "observacoes": "Agendamento inválido"
+}
+
+### Listar agendamentos
+GET http://localhost/ProjetoAcademia/agendamentos
+
+### Consultar agendamento
+GET http://localhost/ProjetoAcademia/agendamentos/1
+
+### Testar consulta com ID inválido
+GET http://localhost/ProjetoAcademia/agendamentos/abc
+
+### Atualizar agendamento
+PUT http://localhost/ProjetoAcademia/agendamentos/1
+Content-Type: application/json
+
+{
+    "status": "cancelado"
+}
+
+### Testar atualização com status inválido
+PUT http://localhost/ProjetoAcademia/agendamentos/1
+Content-Type: application/json
+
+{
+    "status": "pendente"
+}
+
+### Testar atualização sem status
+PUT http://localhost/ProjetoAcademia/agendamentos/1
+Content-Type: application/json
+
+{
+    "observacoes": "Alterando observações"
+}
+
+### Testar atualização com ID inválido
+PUT http://localhost/ProjetoAcademia/agendamentos/abc
+Content-Type: application/json
+
+{
+    "status": "confirmado"
+}
+
+### Cancelar agendamento
+DELETE http://localhost/ProjetoAcademia/agendamentos/1
+
+### Testar cancelamento com ID inválido
+DELETE http://localhost/ProjetoAcademia/agendamentos/abc
