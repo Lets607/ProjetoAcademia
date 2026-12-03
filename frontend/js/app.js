@@ -154,7 +154,13 @@ const pages = {
         title: 'Unidades',
         subtitle: 'Gerencie as unidades da rede.',
         render: () => renderUnidades()
-},
+    },
+
+    modalidades: {
+    title: 'Modalidades',
+    subtitle: 'Gerencie as modalidades oferecidas pela academia.',
+    render: () => renderModalidades()
+    }
 
 };
 
@@ -182,6 +188,169 @@ function modulePlaceholder(title, description) {
             <p>Esta tela será implementada na próxima etapa.</p>
         </section>
     `;
+
+}
+
+function renderModalidades() {
+    return `
+        <div class="page-heading">
+            <h2>Modalidades</h2>
+            <p>Cadastre e consulte as modalidades oferecidas pela academia.</p>
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Nova modalidade</h3>
+            </div>
+
+            <form id="form-modalidade" class="form-grid">
+
+                <div class="form-group">
+                    <label for="nome-modalidade">Nome *</label>
+                    <input
+                        type="text"
+                        id="nome-modalidade"
+                        name="nome"
+                        placeholder="Ex.: Pilates"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao-modalidade">Descrição</label>
+                    <textarea
+                        id="descricao-modalidade"
+                        name="descricao"
+                        placeholder="Descreva a modalidade"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="beneficios-modalidade">Benefícios</label>
+                    <textarea
+                        id="beneficios-modalidade"
+                        name="beneficios"
+                        placeholder="Quais são os benefícios?"
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="requisitos-modalidade">Requisitos</label>
+                    <textarea
+                        id="requisitos-modalidade"
+                        name="requisitos"
+                        placeholder="Existem requisitos para participar?"
+                    ></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">
+                        Cadastrar modalidade
+                    </button>
+                </div>
+
+                <p id="mensagem-modalidade" role="status"></p>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Modalidades cadastradas</h3>
+                <span id="total-modalidades">Consultando...</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Descrição</th>
+                            <th>Benefícios</th>
+                            <th>Requisitos</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-modalidades">
+                        <tr>
+                            <td colspan="4" class="empty-table">
+                                Carregando modalidades...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    `;
+}
+
+
+
+const API_URL = '/ProjetoAcademia'; ////////DEVE SER TROCADO PARA O ENDEREÇO DA API DO BANCO///////////
+
+async function carregarModalidades() {
+    const lista = document.getElementById('lista-modalidades');
+    const total = document.getElementById('total-modalidades');
+
+    if (!lista || !total) return;
+
+    try {
+        const resposta = await fetch(`${API_URL}/modalidades`);
+
+        if (!resposta.ok) {
+            throw new Error('Não foi possível consultar as modalidades.');
+        }
+
+        const dados = await resposta.json();
+
+        if (!dados.sucesso) {
+            throw new Error(dados.erro || 'Erro ao consultar modalidades.');
+        }
+
+        const modalidades = dados.modalidades || [];
+
+        total.textContent = `${modalidades.length} registros`;
+
+        if (modalidades.length === 0) {
+            lista.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-table">
+                        Nenhuma modalidade retornada pelo servidor.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        lista.innerHTML = modalidades.map(modalidade => `
+            <tr>
+                <td>${escaparHTML(modalidade.nome)}</td>
+                <td>${escaparHTML(modalidade.descricao)}</td>
+                <td>${escaparHTML(modalidade.beneficios)}</td>
+                <td>${escaparHTML(modalidade.requisitos)}</td>
+            </tr>
+        `).join('');
+
+    } catch (erro) {
+        total.textContent = 'Erro na consulta';
+
+        lista.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty-table">
+                    ${escaparHTML(erro.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+function escaparHTML(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+    })[caractere]);
 }
 
 function navigateTo(page) {
@@ -208,6 +377,10 @@ function navigateTo(page) {
     if (window.lucide) {
         lucide.createIcons();
     }
+
+    if (page === 'modalidades') {
+    carregarModalidades();
+}
 }
 
 document.querySelectorAll('.menu-item').forEach(button => {
@@ -218,6 +391,52 @@ document.querySelectorAll('.menu-item').forEach(button => {
 
 document.getElementById('menu-toggle').addEventListener('click', () => {
     document.getElementById('sidebar').classList.toggle('open');
+});
+
+
+content.addEventListener('submit', async function(event) {
+
+    if (event.target.id !== 'form-modalidade') return;
+
+    event.preventDefault();
+
+    const mensagem = document.getElementById('mensagem-modalidade');
+    const formulario = event.target;
+
+    const dados = {
+        nome: formulario.elements['nome'].value.trim(),
+        descricao: formulario.elements['descricao'].value.trim(),
+        beneficios: formulario.elements['beneficios'].value.trim(),
+        requisitos: formulario.elements['requisitos'].value.trim()
+    };
+
+    mensagem.textContent = 'Enviando dados...';
+
+    try {
+        const resposta = await fetch(`${API_URL}/modalidades`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dados)
+        });
+
+        const resultado = await resposta.json();
+
+        if (!resposta.ok || !resultado.sucesso) {
+            throw new Error(
+                resultado.erro || 'Não foi possível enviar os dados.'
+            );
+        }
+
+        mensagem.textContent =
+            'Dados recebidos e validados pelo backend. Atenção: ainda não foram salvos no banco de dados.';
+
+        formulario.reset();
+
+    } catch (erro) {
+        mensagem.textContent = erro.message;
+    }
 });
 
 navigateTo('inicio');
