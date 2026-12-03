@@ -168,6 +168,14 @@ const pages = {
     render: () => renderProfessores()
     },
 
+
+    alunos: {
+        title: 'Alunos',
+        subtitle: 'Gerencie os alunos da academia.',
+        render: () => renderAlunos()
+    },
+
+
 };
 
 function moduleCard(icon, title, description, page) {
@@ -356,6 +364,45 @@ function renderProfessores() {
 }
 
 
+function renderAlunos() {
+    return `
+        <div class="page-heading">
+            <h2>Alunos</h2>
+            <p>Consulte e gerencie os alunos cadastrados na academia.</p>
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Alunos cadastrados</h3>
+                <span id="total-alunos">Consultando...</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>E-mail</th>
+                            <th>Data de cadastro</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-alunos">
+                        <tr>
+                            <td colspan="4" class="empty-table">
+                                Carregando alunos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    `;
+}
+
+
+
 
 const API_URL = '/ProjetoAcademia'; ////////DEVE SER TROCADO PARA O ENDEREÇO DA API DO BANCO///////////
 
@@ -490,6 +537,67 @@ async function carregarProfessores() {
 }
 
 
+async function carregarAlunos() {
+    const lista = document.getElementById('lista-alunos');
+    const total = document.getElementById('total-alunos');
+
+    if (!lista || !total) return;
+
+    try {
+        const resposta = await fetch(
+            `${API_URL}/usuarios?tipo_usuario=aluno`
+        );
+
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.sucesso) {
+            throw new Error(
+                dados.erro || dados.mensagem ||
+                'Não foi possível consultar os alunos.'
+            );
+        }
+
+        const alunos = dados.usuarios || [];
+
+        total.textContent = `${alunos.length} registros`;
+
+        if (alunos.length === 0) {
+            lista.innerHTML = `
+                <tr>
+                    <td colspan="4" class="empty-table">
+                        Nenhum aluno encontrado.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        lista.innerHTML = alunos.map(aluno => `
+            <tr>
+                <td>${escaparHTML(aluno.email)}</td>
+                <td>${escaparHTML(aluno.data_cadastro)}</td>
+                <td>${aluno.status ? 'Ativo' : 'Inativo'}</td>
+                <td>
+                    <span>Em desenvolvimento</span>
+                </td>
+            </tr>
+        `).join('');
+
+    } catch (erro) {
+        total.textContent = 'Erro na consulta';
+
+        lista.innerHTML = `
+            <tr>
+                <td colspan="4" class="empty-table">
+                    ${escaparHTML(erro.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
+
 function escaparHTML(valor) {
     return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
         '&': '&amp;',
@@ -532,6 +640,10 @@ function navigateTo(page) {
     if (page === 'professores') {
     carregarProfessores();
     }
+
+    if (page === 'alunos') {
+    carregarAlunos();
+}
 }
 
 document.querySelectorAll('.menu-item').forEach(button => {
