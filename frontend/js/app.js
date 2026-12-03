@@ -160,7 +160,13 @@ const pages = {
     title: 'Modalidades',
     subtitle: 'Gerencie as modalidades oferecidas pela academia.',
     render: () => renderModalidades()
-    }
+    },
+
+    professores: {
+    title: 'Professores',
+    subtitle: 'Gerencie os professores da academia.',
+    render: () => renderProfessores()
+    },
 
 };
 
@@ -284,6 +290,72 @@ function renderModalidades() {
 }
 
 
+function renderProfessores() {
+    return `
+        <div class="page-heading">
+            <h2>Professores</h2>
+            <p>Cadastre e consulte os professores da academia.</p>
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Novo professor</h3>
+            </div>
+
+            <form id="form-professor" class="form-grid">
+
+                <div class="form-group">
+                    <label for="nome-professor">Nome completo *</label>
+                    <input
+                        type="text"
+                        id="nome-professor"
+                        name="nome"
+                        placeholder="Digite o nome do professor"
+                        maxlength="150"
+                        required
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">
+                        Cadastrar professor
+                    </button>
+                </div>
+
+                <p id="mensagem-professor" role="status"></p>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Professores cadastrados</h3>
+                <span id="total-professores">Consultando...</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="lista-professores">
+                        <tr>
+                            <td colspan="3" class="empty-table">
+                                Carregando professores...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    `;
+}
+
+
 
 const API_URL = '/ProjetoAcademia'; ////////DEVE SER TROCADO PARA O ENDEREÇO DA API DO BANCO///////////
 
@@ -343,6 +415,81 @@ async function carregarModalidades() {
     }
 }
 
+
+async function carregarProfessores() {
+    const lista = document.getElementById('lista-professores');
+    const total = document.getElementById('total-professores');
+
+    if (!lista || !total) return;
+
+    try {
+        const resposta = await fetch(`${API_URL}/professores`);
+
+        if (!resposta.ok) {
+            throw new Error('Não foi possível consultar os professores.');
+        }
+
+        const dados = await resposta.json();
+
+        if (!dados.sucesso) {
+            throw new Error(dados.erro || 'Erro ao consultar professores.');
+        }
+
+        const professores = dados.professores || [];
+
+        total.textContent = `${professores.length} registros`;
+
+        if (professores.length === 0) {
+            lista.innerHTML = `
+                <tr>
+                    <td colspan="3" class="empty-table">
+                        Nenhum professor cadastrado.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        lista.innerHTML = professores.map(professor => `
+            <tr>
+                <td>${escaparHTML(professor.nome)}</td>
+                <td>
+                    ${professor.status
+                        ? 'Ativo'
+                        : 'Inativo'}
+                </td>
+                <td>
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        onclick="editarProfessor(${Number(professor.id)})">
+                        Editar
+                    </button>
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        onclick="desativarProfessor(${Number(professor.id)})">
+                        Desativar
+                    </button>
+                </td>
+            </tr>
+        `).join('');
+
+    } catch (erro) {
+        total.textContent = 'Erro na consulta';
+
+        lista.innerHTML = `
+            <tr>
+                <td colspan="3" class="empty-table">
+                    ${escaparHTML(erro.message)}
+                </td>
+            </tr>
+        `;
+    }
+}
+
+
 function escaparHTML(valor) {
     return String(valor ?? '').replace(/[&<>"']/g, caractere => ({
         '&': '&amp;',
@@ -380,7 +527,11 @@ function navigateTo(page) {
 
     if (page === 'modalidades') {
     carregarModalidades();
-}
+    }
+
+    if (page === 'professores') {
+    carregarProfessores();
+    }
 }
 
 document.querySelectorAll('.menu-item').forEach(button => {
@@ -394,14 +545,57 @@ document.getElementById('menu-toggle').addEventListener('click', () => {
 });
 
 
-content.addEventListener('submit', async function(event) {
 
-    if (event.target.id !== 'form-modalidade') return;
+content.addEventListener('submit', async function(event) {
 
     event.preventDefault();
 
-    const mensagem = document.getElementById('mensagem-modalidade');
     const formulario = event.target;
+
+    // CADASTRO DE PROFESSORES
+    if (formulario.id === 'form-professor') {
+
+        const mensagem = document.getElementById('mensagem-professor');
+
+        const dados = {
+            nome: formulario.elements['nome'].value.trim()
+        };
+
+        mensagem.textContent = 'Enviando dados...';
+
+        try {
+            const resposta = await fetch(`${API_URL}/professores`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(dados)
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok || !resultado.sucesso) {
+                throw new Error(
+                    resultado.erro || 'Não foi possível cadastrar o professor.'
+                );
+            }
+
+            mensagem.textContent =
+                'Professor recebido e validado pelo backend. Ainda não foi salvo no banco de dados.';
+
+            formulario.reset();
+
+        } catch (erro) {
+            mensagem.textContent = erro.message;
+        }
+
+        return;
+    }
+
+    // CADASTRO DE MODALIDADES
+    if (formulario.id !== 'form-modalidade') return;
+
+    const mensagem = document.getElementById('mensagem-modalidade');
 
     const dados = {
         nome: formulario.elements['nome'].value.trim(),
@@ -438,6 +632,7 @@ content.addEventListener('submit', async function(event) {
         mensagem.textContent = erro.message;
     }
 });
+
 
 navigateTo('inicio');
 
