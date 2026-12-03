@@ -302,3 +302,62 @@ DELETE http://localhost/ProjetoAcademia/agendamentos/1
 
 ### Testar cancelamento com ID inválido
 DELETE http://localhost/ProjetoAcademia/agendamentos/abc
+
+
+
+### Consultar configurações
+GET http://localhost/ProjetoAcademia/configuracoes/550e8400-e29b-41d4-a716-446655440000
+
+### Consultar com UUID inválido
+GET http://localhost/ProjetoAcademia/configuracoes/abc
+
+### Atualizar todas as configurações
+PUT http://localhost/ProjetoAcademia/configuracoes/550e8400-e29b-41d4-a716-446655440000
+Content-Type: application/json
+
+{
+    "notificacoes_email": true,
+    "notificacoes_push": false,
+    "notificacoes_agendamento": true
+}
+
+### Atualizar apenas uma configuração
+PUT http://localhost/ProjetoAcademia/configuracoes/550e8400-e29b-41d4-a716-446655440000
+Content-Type: application/json
+
+{
+    "notificacoes_email": false
+}
+
+### Testar atualização com UUID inválido
+PUT http://localhost/ProjetoAcademia/configuracoes/abc
+Content-Type: application/json
+
+{
+    "notificacoes_email": true
+}
+
+### Testar atualização sem configurações
+PUT http://localhost/ProjetoAcademia/configuracoes/550e8400-e29b-41d4-a716-446655440000
+Content-Type: application/json
+
+{
+    "nome": "Teste"
+}
+
+### Testar atualização com campo inválido
+PUT http://localhost/ProjetoAcademia/configuracoes/550e8400-e29b-41d4-a716-446655440000
+Content-Type: application/json
+
+{
+    "notificacoes_email": true,
+    "nome": "Teste"
+}
+
+### Testar atualização com valor inválido
+PUT http://localhost/ProjetoAcademia/configuracoes/550e8400-e29b-41d4-a716-446655440000
+Content-Type: application/json
+
+{
+    "notificacoes_email": "sim"
+}
