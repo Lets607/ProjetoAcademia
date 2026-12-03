@@ -1,0 +1,342 @@
+
+const content = document.getElementById('content');
+const pageTitle = document.getElementById('page-title');
+
+const pages = {
+    inicio: {
+        title: 'Visão geral',
+        subtitle: 'Acompanhe o desempenho da rede AXIS.',
+        render: () => `
+            <div class="page-heading">
+                <h2>Visão geral</h2>
+                <p>Bem-vindo ao painel administrativo AXIS.</p>
+            </div>
+
+            <div class="stats-grid">
+                <article class="stat-card">
+                    <div class="stat-icon"><i data-lucide="users"></i></div>
+                    <span>Alunos cadastrados</span>
+                    <strong>--</strong>
+                    <small>Dados aguardando integração</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon"><i data-lucide="dumbbell"></i></div>
+                    <span>Professores</span>
+                    <strong>--</strong>
+                    <small>Dados aguardando integração</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon"><i data-lucide="building-2"></i></div>
+                    <span>Unidades</span>
+                    <strong>3</strong>
+                    <small>Unidades previstas no projeto</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon"><i data-lucide="wallet"></i></div>
+                    <span>Receita mensal</span>
+                    <strong>--</strong>
+                    <small>Dados aguardando integração</small>
+                </article>
+            </div>
+
+            <div class="dashboard-grid">
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h3>Desempenho da academia</h3>
+                        <span>Visão geral</span>
+                    </div>
+                    <div class="chart-placeholder">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                        <p>Gráfico de desempenho</p>
+                        <small>Será alimentado pelos dados do sistema.</small>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-heading">
+                        <h3>Acesso rápido</h3>
+                    </div>
+
+                    <div class="quick-actions">
+                        <button onclick="navigateTo('cadastro')">
+                            <i data-lucide="plus-circle"></i>
+                            Novo cadastro
+                        </button>
+
+                        <button onclick="navigateTo('gestao')">
+                            <i data-lucide="users"></i>
+                            Gestão de alunos
+                        </button>
+
+                        <button onclick="navigateTo('financeiro')">
+                            <i data-lucide="wallet"></i>
+                            Controle financeiro
+                        </button>
+
+                        <button onclick="navigateTo('agenda')">
+                            <i data-lucide="calendar"></i>
+                            Consultar agenda
+                        </button>
+                    </div>
+                </section>
+            </div>
+        `
+
+        
+    },
+
+    cadastro: {
+        title: 'Cadastro',
+        subtitle: 'Gerencie os cadastros da rede.',
+        render: () => `
+            <div class="page-heading">
+                <h2>Cadastro</h2>
+                <p>Escolha o que deseja cadastrar.</p>
+            </div>
+            <div class="module-grid">
+                ${moduleCard('building-2', 'Unidades', 'Gerenciar unidades', 'unidades')}
+                ${moduleCard('dumbbell', 'Modalidades', 'Gerenciar modalidades', 'modalidades')}
+                ${moduleCard('user-round', 'Professores', 'Gerenciar professores', 'professores')}
+            </div>
+        `
+    },
+
+    gestao: {
+        title: 'Gestão',
+        subtitle: 'Gerencie alunos e planos.',
+        render: () => `
+            <div class="page-heading">
+                <h2>Gestão</h2>
+                <p>Administre os alunos, contratos e planos.</p>
+            </div>
+            <div class="module-grid">
+                ${moduleCard('users', 'Alunos', 'Cadastro e acompanhamento', 'alunos')}
+                ${moduleCard('file-text', 'Contratos', 'Gerenciar contratos', 'contratos')}
+                ${moduleCard('tags', 'Planos e preços', 'Gerenciar planos', 'planos')}
+            </div>
+        `
+    },
+
+    financeiro: {
+        title: 'Financeiro',
+        subtitle: 'Acompanhe as movimentações financeiras.',
+        render: () => modulePlaceholder('Controle financeiro', 'Entradas, saídas, receitas, despesas e inadimplência.')
+    },
+
+    agenda: {
+        title: 'Agenda',
+        subtitle: 'Organize professores e salas.',
+        render: () => modulePlaceholder('Agenda', 'Consulte os horários dos professores e a ocupação das salas.')
+    },
+
+    turmas: {
+        title: 'Turmas',
+        subtitle: 'Acompanhe a capacidade das aulas.',
+        render: () => modulePlaceholder('Controle de turmas', 'Consulte modalidades, professores, horários e capacidade máxima.')
+    },
+
+    relatorios: {
+        title: 'Relatórios',
+        subtitle: 'Indicadores gerenciais da rede.',
+        render: () => modulePlaceholder('Relatórios gerenciais', 'Consulte informações financeiras, matrículas e desempenho.')
+    },
+
+    franquias: {
+        title: 'Franquias',
+        subtitle: 'Acompanhe as unidades da rede.',
+        render: () => modulePlaceholder('Controle de franquias', 'Consulte informações financeiras e operacionais de cada unidade.')
+    },
+
+    unidades: {
+        title: 'Unidades',
+        subtitle: 'Gerencie as unidades da rede.',
+        render: () => renderUnidades()
+},
+
+};
+
+function moduleCard(icon, title, description, page) {
+    return `
+        <button class="module-card" onclick="navigateTo('${page}')">
+            <div class="module-icon"><i data-lucide="${icon}"></i></div>
+            <h3>${title}</h3>
+            <p>${description}</p>
+            <span>Ver módulo →</span>
+        </button>
+    `;
+}
+
+function modulePlaceholder(title, description) {
+    return `
+        <div class="page-heading">
+            <h2>${title}</h2>
+            <p>${description}</p>
+        </div>
+
+        <section class="panel empty-state">
+            <i data-lucide="construction"></i>
+            <h3>Área em desenvolvimento</h3>
+            <p>Esta tela será implementada na próxima etapa.</p>
+        </section>
+    `;
+}
+
+function navigateTo(page) {
+    const selectedPage = pages[page];
+
+    if (!selectedPage) {
+        content.innerHTML = modulePlaceholder(
+            'Módulo',
+            'Esta funcionalidade está sendo preparada.'
+        );
+        return;
+    }
+
+    content.innerHTML = selectedPage.render();
+    pageTitle.textContent = selectedPage.title;
+
+    document.querySelectorAll('.menu-item').forEach(button => {
+        button.classList.toggle(
+            'active',
+            button.dataset.page === page
+        );
+    });
+
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+}
+
+document.querySelectorAll('.menu-item').forEach(button => {
+    button.addEventListener('click', () => {
+        navigateTo(button.dataset.page);
+    });
+});
+
+document.getElementById('menu-toggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+});
+
+navigateTo('inicio');
+
+
+let unidades = [];
+
+function renderUnidades() {
+    return `
+        <div class="page-heading">
+            <h2>Unidades</h2>
+            <p>Cadastre e gerencie as unidades da academia.</p>
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Nova unidade</h3>
+            </div>
+
+            <form id="form-unidade" class="form-grid">
+
+                <div class="form-group">
+                    <label for="nome-unidade">Nome da unidade</label>
+                    <input id="nome-unidade" required
+                        placeholder="Ex.: AXIS Centro">
+                </div>
+
+                <div class="form-group">
+                    <label for="cidade-unidade">Cidade</label>
+                    <input id="cidade-unidade" required
+                        placeholder="Digite a cidade">
+                </div>
+
+                <div class="form-group">
+                    <label for="bairro-unidade">Bairro</label>
+                    <input id="bairro-unidade" required
+                        placeholder="Digite o bairro">
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="primary-button">
+                        Cadastrar unidade
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel units-panel">
+            <div class="panel-heading">
+                <h3>Unidades cadastradas</h3>
+                <span>${unidades.length} registros</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Cidade</th>
+                            <th>Bairro</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        ${unidades.length === 0
+                            ? `<tr>
+                                <td colspan="4" class="empty-table">
+                                    Nenhuma unidade cadastrada.
+                                </td>
+                               </tr>`
+                            : unidades.map((u, i) => `
+                                <tr>
+                                    <td>${u.nome}</td>
+                                    <td>${u.cidade}</td>
+                                    <td>${u.bairro}</td>
+                                    <td>
+                                        <button class="delete-button"
+                                            data-delete="${i}">
+                                            Excluir
+                                        </button>
+                                    </td>
+                                </tr>
+                            `).join('')
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    `;
+}
+
+// Cadastrar unidade
+content.addEventListener('submit', function(event) {
+    if (event.target.id !== 'form-unidade') return;
+
+    event.preventDefault();
+
+    const novaUnidade = {
+        nome: document.getElementById('nome-unidade').value,
+        cidade: document.getElementById('cidade-unidade').value,
+        bairro: document.getElementById('bairro-unidade').value
+    };
+
+    unidades.push(novaUnidade);
+
+    navigateTo('unidades');
+});
+
+// Excluir unidade
+content.addEventListener('click', function(event) {
+    const botao = event.target.closest('[data-delete]');
+
+    if (!botao) return;
+
+    const indice = Number(botao.dataset.delete);
+
+    unidades.splice(indice, 1);
+
+    navigateTo('unidades');
+});
+
