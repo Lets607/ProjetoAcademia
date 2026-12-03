@@ -115,3 +115,115 @@ DELETE http://localhost/ProjetoAcademia/modalidades/1
 
 ### Testar exclusão com ID inválido
 DELETE http://localhost/ProjetoAcademia/modalidades/abc
+
+
+### Cadastrar aula
+POST http://localhost/ProjetoAcademia/aulas
+Content-Type: application/json
+
+{
+    "modalidade_id": 1,
+    "professor_id": 1,
+    "inicio": "2026-12-10 14:00:00",
+    "fim": "2026-12-10 15:00:00",
+    "quantidade_vagas": 20
+}
+
+### Testar cadastro sem campos obrigatórios
+POST http://localhost/ProjetoAcademia/aulas
+Content-Type: application/json
+
+{
+    "modalidade_id": 1,
+    "professor_id": 1
+}
+
+### Testar cadastro com ID inválido
+POST http://localhost/ProjetoAcademia/aulas
+Content-Type: application/json
+
+{
+    "modalidade_id": 0,
+    "professor_id": 1,
+    "inicio": "2026-12-10 14:00:00",
+    "fim": "2026-12-10 15:00:00",
+    "quantidade_vagas": 20
+}
+
+### Testar cadastro com quantidade de vagas inválida
+POST http://localhost/ProjetoAcademia/aulas
+Content-Type: application/json
+
+{
+    "modalidade_id": 1,
+    "professor_id": 1,
+    "inicio": "2026-12-10 14:00:00",
+    "fim": "2026-12-10 15:00:00",
+    "quantidade_vagas": 0
+}
+
+### Testar cadastro com horário final anterior
+POST http://localhost/ProjetoAcademia/aulas
+Content-Type: application/json
+
+{
+    "modalidade_id": 1,
+    "professor_id": 1,
+    "inicio": "2026-12-10 15:00:00",
+    "fim": "2026-12-10 14:00:00",
+    "quantidade_vagas": 20
+}
+
+### Listar aulas
+GET http://localhost/ProjetoAcademia/aulas
+
+### Consultar aula
+GET http://localhost/ProjetoAcademia/aulas/1
+
+### Testar consulta com ID inválido
+GET http://localhost/ProjetoAcademia/aulas/abc
+
+### Atualizar aula
+PUT http://localhost/ProjetoAcademia/aulas/1
+Content-Type: application/json
+
+{
+    "modalidade_id": 1,
+    "professor_id": 1,
+    "inicio": "2026-12-10 16:00:00",
+    "fim": "2026-12-10 17:00:00",
+    "quantidade_vagas": 15,
+    "status": "disponivel"
+}
+
+### Testar atualização com status inválido
+PUT http://localhost/ProjetoAcademia/aulas/1
+Content-Type: application/json
+
+{
+    "modalidade_id": 1,
+    "professor_id": 1,
+    "inicio": "2026-12-10 16:00:00",
+    "fim": "2026-12-10 17:00:00",
+    "quantidade_vagas": 15,
+    "status": "ativo"
+}
+
+### Testar atualização sem ID válido
+PUT http://localhost/ProjetoAcademia/aulas/abc
+Content-Type: application/json
+
+{
+    "modalidade_id": 1,
+    "professor_id": 1,
+    "inicio": "2026-12-10 16:00:00",
+    "fim": "2026-12-10 17:00:00",
+    "quantidade_vagas": 15,
+    "status": "disponivel"
+}
+
+### Excluir aula
+DELETE http://localhost/ProjetoAcademia/aulas/1
+
+### Testar exclusão com ID inválido
+DELETE http://localhost/ProjetoAcademia/aulas/abc
