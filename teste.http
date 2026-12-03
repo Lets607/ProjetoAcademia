@@ -1,30 +1,38 @@
-POST http://localhost/ProjetoAcademia/alunos
+### Cadastrar usuário
+POST http://localhost/ProjetoAcademia/usuarios
 Content-Type: application/json
 
 {
-    "nome": "Maria Silva",
-    "email": "maria@email.com",
-    "telefone": "11999999999"
+    "email": "teste@email.com",
+    "senha": "SenhaFicticia123"
 }
 
-###Verificar lista de alunos
-GET http://localhost/ProjetoAcademia/alunos
-
-### Consultar aluno
-GET http://localhost/ProjetoAcademia/alunos/1
-
-### Atualizar aluno
-PUT http://localhost/ProjetoAcademia/alunos/1
+### Testar cadastro com e-mail inválido
+POST http://localhost/ProjetoAcademia/usuarios
 Content-Type: application/json
 
 {
-    "nome": "Maria Silva",
-    "email": "maria.novo@email.com",
-    "telefone": "11988888888"
+    "email": "email-invalido",
+    "senha": "SenhaFicticia123"
 }
 
-### Excluir aluno
-DELETE http://localhost/ProjetoAcademia/alunos/1
+### Listar usuários
+GET http://localhost/ProjetoAcademia/usuarios
+
+### Consultar usuário
+GET http://localhost/ProjetoAcademia/usuarios/550e8400-e29b-41d4-a716-446655440000
+
+### Atualizar usuário
+PUT http://localhost/ProjetoAcademia/usuarios/550e8400-e29b-41d4-a716-446655440000
+Content-Type: application/json
+
+{
+    "email": "novo@email.com"
+}
+
+### Excluir usuário
+DELETE http://localhost/ProjetoAcademia/usuarios/550e8400-e29b-41d4-a716-446655440000
+
 
 
 ### Cadastrar professor
@@ -32,9 +40,7 @@ POST http://localhost/ProjetoAcademia/professores
 Content-Type: application/json
 
 {
-    "nome": "João Oliveira",
-    "email": "joao@email.com",
-    "telefone": "11988887777"
+    "nome": "João Oliveira"
 }
 
 ### Listar professores
@@ -49,9 +55,63 @@ Content-Type: application/json
 
 {
     "nome": "João Oliveira",
-    "email": "joao.novo@email.com",
-    "telefone": "11977776666"
+    "status": true
 }
 
-### Excluir professor
+### Desativar professor
 DELETE http://localhost/ProjetoAcademia/professores/1
+
+
+
+### Cadastrar modalidade
+POST http://localhost/ProjetoAcademia/modalidades
+Content-Type: application/json
+
+{
+    "nome": "Musculação",
+    "descricao": "Treinamento com pesos",
+    "beneficios": "Melhora da força e resistência",
+    "requisitos": "Avaliação física"
+}
+
+### Testar cadastro sem nome
+POST http://localhost/ProjetoAcademia/modalidades
+Content-Type: application/json
+
+{
+    "descricao": "Modalidade sem nome"
+}
+
+### Listar modalidades
+GET http://localhost/ProjetoAcademia/modalidades
+
+### Consultar modalidade
+GET http://localhost/ProjetoAcademia/modalidades/1
+
+### Testar consulta com ID inválido
+GET http://localhost/ProjetoAcademia/modalidades/abc
+
+### Atualizar modalidade
+PUT http://localhost/ProjetoAcademia/modalidades/1
+Content-Type: application/json
+
+{
+    "nome": "Musculação avançada",
+    "descricao": "Treinamento com pesos",
+    "beneficios": "Força e resistência",
+    "requisitos": "Avaliação física"
+}
+
+### Testar atualização sem nome
+PUT http://localhost/ProjetoAcademia/modalidades/1
+Content-Type: application/json
+
+{
+    "descricao": "Tentativa de atualização sem nome"
+}
+
+### Excluir modalidade
+DELETE http://localhost/ProjetoAcademia/modalidades/1
+
+### Testar exclusão com ID inválido
+DELETE http://localhost/ProjetoAcademia/modalidades/abc
