@@ -55,16 +55,38 @@ class UsuarioController {
 
 
     // Listar todos os usuários
-    public function listar() {
+    
+// Listar usuários
+public function listar() {
 
-        // Implementaremos a consulta ao Supabase posteriormente.
-        http_response_code(501);
+    // Identifica o tipo de usuário solicitado
+    $tipo = $_GET['tipo_usuario'] ?? null;
+
+    // Aceita apenas os tipos existentes no sistema
+    if (
+        $tipo !== null &&
+        !in_array($tipo, ['aluno', 'administrador'], true)
+    ) {
+        http_response_code(400);
 
         echo json_encode([
             'sucesso' => false,
-            'mensagem' => 'Listagem ainda não implementada.'
+            'erro' => 'Tipo de usuário inválido.'
         ]);
+
+        return;
     }
+
+    // Implementaremos a consulta ao Supabase posteriormente.
+    http_response_code(501);
+
+    echo json_encode([
+        'sucesso' => false,
+        'mensagem' => 'Listagem ainda não implementada.',
+        'tipo_usuario' => $tipo
+    ]);
+}
+
 
 
     // Consultar um usuário específico
