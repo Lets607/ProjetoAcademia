@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXIS | Painel Administrativo</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <h1>AXIS</h1>
+            <span>MOVIMENTO E EQUILÍBRIO</span>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">A</div>
+            <div>
+                <strong>Administrador</strong>
+                <small>Administração</small>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <button class="menu-item active" data-page="inicio">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Início</span>
+            </button>
+
+            <div class="menu-label">ADMINISTRAÇÃO</div>
+
+            <button class="menu-item" data-page="cadastro">
+                <i data-lucide="plus-square"></i>
+                <span>Cadastro</span>
+                <i data-lucide="chevron-down" class="arrow"></i>
+            </button>
+
+            <button class="menu-item" data-page="gestao">
+                <i data-lucide="users"></i>
+                <span>Gestão</span>
+                <i data-lucide="chevron-down" class="arrow"></i>
+            </button>
+
+            <button class="menu-item" data-page="financeiro">
+                <i data-lucide="wallet"></i>
+                <span>Financeiro</span>
+            </button>
+
+            <button class="menu-item" data-page="agenda">
+                <i data-lucide="calendar-days"></i>
+                <span>Agenda</span>
+            </button>
+
+            <button class="menu-item" data-page="turmas">
+                <i data-lucide="users-round"></i>
+                <span>Turmas</span>
+            </button>
+
+            <div class="menu-label">GESTÃO GERAL</div>
+
+            <button class="menu-item" data-page="relatorios">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Relatórios</span>
+            </button>
+
+            <button class="menu-item" data-page="franquias">
+                <i data-lucide="network"></i>
+                <span>Franquias</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span>AXIS — Movimento que transforma.</span>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="icon-button" id="menu-toggle" aria-label="Abrir menu">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <div class="breadcrumb">
+                <span>AXIS</span>
+                <span>/</span>
+                <strong id="page-title">Início</strong>
+            </div>
+
+            <div class="top-actions">
+
+                <button class="icon-button" id="notifications" aria-label="Notificações">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="user-info">
+                    <div class="avatar small">A</div>
+                    <span>Administrador</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="content" id="content">
+
+            <!-- O conteúdo das páginas será inserido pelo JavaScript -->
+
+        </section>
+
+        <footer class="footer">
+            AXIS — Movimento, disciplina e evolução.
+        </footer>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
