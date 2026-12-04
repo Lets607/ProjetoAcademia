@@ -190,15 +190,20 @@ const pages = {
     planos: {
     title: 'Planos e preços',
     subtitle: 'Consulte os planos oferecidos pela academia.',
-    render: () => renderPlanos()
-},
+    render: () => renderPlanos()    
+    },
 
-financeiro: {
-    title: 'Financeiro',
-    subtitle: 'Acompanhe os indicadores financeiros da rede AXIS.',
-    render: () => renderFinanceiro()
-},
+    financeiro: {
+        title: 'Financeiro',
+        subtitle: 'Acompanhe os indicadores financeiros da rede AXIS.',
+        render: () => renderFinanceiro()
+    },
 
+    turmas: {
+        title: 'Turmas',
+        subtitle: 'Consulte as turmas disponíveis na rede AXIS.',
+        render: () => renderTurmas()
+    },
 
 };
 
@@ -745,6 +750,65 @@ function renderFinanceiro() {
     `;
 }
 
+function renderTurmas() {
+    return `
+        <div class="page-heading">
+            <h2>Turmas</h2>
+            <p>Consulte as turmas e acompanhe a disponibilidade de vagas.</p>
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Turmas cadastradas</h3>
+                <span>3 turmas</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modalidade</th>
+                            <th>Professor</th>
+                            <th>Horário</th>
+                            <th>Vagas</th>
+                            <th>Situação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Musculação</td>
+                            <td>João Mendes</td>
+                            <td>Segunda e quarta, 08h às 09h</td>
+                            <td>10 / 15</td>
+                            <td>Disponível</td>
+                        </tr>
+
+                        <tr>
+                            <td>Funcional</td>
+                            <td>Mariana Alves</td>
+                            <td>Terça e quinta, 18h às 19h</td>
+                            <td>15 / 15</td>
+                            <td>Lotada</td>
+                        </tr>
+
+                        <tr>
+                            <td>Yoga</td>
+                            <td>Carla Souza</td>
+                            <td>Sexta, 09h às 10h</td>
+                            <td>6 / 12</td>
+                            <td>Disponível</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="empty-table">
+                Dados fictícios para demonstração da interface.
+            </p>
+        </section>
+    `;
+}
 
 
 
