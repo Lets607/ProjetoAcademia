@@ -179,7 +179,13 @@ const pages = {
     title: 'Agenda',
     subtitle: 'Acompanhe as aulas e os agendamentos.',
     render: () => renderAgenda()
-},
+    },
+
+    contratos: {
+    title: 'Contratos',
+    subtitle: 'Consulte os contratos dos alunos.',
+    render: () => renderContratos()
+    },
 
 
 };
@@ -516,6 +522,63 @@ function renderAgenda() {
                     </tbody>
                 </table>
             </div>
+        </section>
+    `;
+}
+
+function renderContratos() {
+    return `
+        <div class="page-heading">
+            <h2>Contratos</h2>
+            <p>Consulte os contratos e acompanhe suas situações.</p>
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Contratos cadastrados</h3>
+                <span>3 contratos</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aluno</th>
+                            <th>Plano</th>
+                            <th>Início</th>
+                            <th>Término</th>
+                            <th>Situação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Mariana Oliveira</td>
+                            <td>Premium</td>
+                            <td>01/11/2026</td>
+                            <td>01/11/2027</td>
+                            <td>Ativo</td>
+                        </tr>
+
+                        <tr>
+                            <td>Lucas Santos</td>
+                            <td>Mensal</td>
+                            <td>15/11/2026</td>
+                            <td>15/12/2026</td>
+                            <td>Ativo</td>
+                        </tr>
+
+                        <tr>
+                            <td>Beatriz Costa</td>
+                            <td>Trimestral</td>
+                            <td>01/09/2026</td>
+                            <td>01/12/2026</td>
+                            <td>Encerrado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
         </section>
     `;
 }
