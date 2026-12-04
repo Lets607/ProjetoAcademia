@@ -185,7 +185,13 @@ const pages = {
     title: 'Contratos',
     subtitle: 'Consulte os contratos dos alunos.',
     render: () => renderContratos()
-    }
+    },
+
+    planos: {
+    title: 'Planos e preços',
+    subtitle: 'Consulte os planos oferecidos pela academia.',
+    render: () => renderPlanos()
+},
 
 
 };
@@ -580,6 +586,65 @@ function renderContratos() {
             </div>
 
         </section>
+    `;
+}
+
+function renderPlanos() {
+    return `
+        <div class="page-heading">
+            <h2>Planos e preços</h2>
+            <p>Conheça os planos disponíveis na rede AXIS.</p>
+        </div>
+
+        <div class="module-grid">
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <h3>Mensal</h3>
+                </div>
+
+                <h2>R$ 89,90</h2>
+                <p>Plano com pagamento mensal.</p>
+
+                <ul>
+                    <li>Acesso à academia</li>
+                    <li>Musculação</li>
+                    <li>Acompanhamento de professores</li>
+                </ul>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <h3>Trimestral</h3>
+                </div>
+
+                <h2>R$ 239,90</h2>
+                <p>Plano com duração de três meses.</p>
+
+                <ul>
+                    <li>Acesso à academia</li>
+                    <li>Musculação</li>
+                    <li>Acompanhamento de professores</li>
+                </ul>
+            </article>
+
+            <article class="panel">
+                <div class="panel-heading">
+                    <h3>Premium</h3>
+                </div>
+
+                <h2>R$ 129,90</h2>
+                <p>Plano com benefícios adicionais.</p>
+
+                <ul>
+                    <li>Acesso à academia</li>
+                    <li>Musculação</li>
+                    <li>Aulas coletivas</li>
+                    <li>Acompanhamento de professores</li>
+                </ul>
+            </article>
+
+        </div>
     `;
 }
 
