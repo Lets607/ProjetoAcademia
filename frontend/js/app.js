@@ -187,10 +187,10 @@ const pages = {
     render: () => renderContratos()
     },
 
-    financeiro: {
-    title: 'Financeiro',
-    subtitle: 'Acompanhe os indicadores financeiros da rede AXIS.',
-    render: () => renderFinanceiro()
+    planos: {
+    title: 'Planos e preços',
+    subtitle: 'Consulte os planos oferecidos pela academia.',
+    render: () => renderPlanos()
 },
 
 
@@ -589,92 +589,62 @@ function renderContratos() {
     `;
 }
 
-function renderFinanceiro() {
+function renderPlanos() {
     return `
         <div class="page-heading">
-            <h2>Financeiro</h2>
-            <p>Resumo das movimentações financeiras da academia.</p>
+            <h2>Planos e preços</h2>
+            <p>Conheça os planos disponíveis na rede AXIS.</p>
         </div>
 
-        <div class="stats-grid">
+        <div class="module-grid">
 
-            <article class="stat-card">
-                <div class="stat-info">
-                    <span>Receitas</span>
-                    <h3>R$ 12.500,00</h3>
+            <article class="panel">
+                <div class="panel-heading">
+                    <h3>Mensal</h3>
                 </div>
+
+                <h2>R$ 89,90</h2>
+                <p>Plano com pagamento mensal.</p>
+
+                <ul>
+                    <li>Acesso à academia</li>
+                    <li>Musculação</li>
+                    <li>Acompanhamento de professores</li>
+                </ul>
             </article>
 
-            <article class="stat-card">
-                <div class="stat-info">
-                    <span>Despesas</span>
-                    <h3>R$ 4.200,00</h3>
+            <article class="panel">
+                <div class="panel-heading">
+                    <h3>Trimestral</h3>
                 </div>
+
+                <h2>R$ 239,90</h2>
+                <p>Plano com duração de três meses.</p>
+
+                <ul>
+                    <li>Acesso à academia</li>
+                    <li>Musculação</li>
+                    <li>Acompanhamento de professores</li>
+                </ul>
             </article>
 
-            <article class="stat-card">
-                <div class="stat-info">
-                    <span>Saldo</span>
-                    <h3>R$ 8.300,00</h3>
+            <article class="panel">
+                <div class="panel-heading">
+                    <h3>Premium</h3>
                 </div>
-            </article>
 
-            <article class="stat-card">
-                <div class="stat-info">
-                    <span>Mensalidades pendentes</span>
-                    <h3>8</h3>
-                </div>
+                <h2>R$ 129,90</h2>
+                <p>Plano com benefícios adicionais.</p>
+
+                <ul>
+                    <li>Acesso à academia</li>
+                    <li>Musculação</li>
+                    <li>Aulas coletivas</li>
+                    <li>Acompanhamento de professores</li>
+                </ul>
             </article>
 
         </div>
-
-        <section class="panel">
-            <div class="panel-heading">
-                <h3>Movimentações recentes</h3>
-            </div>
-
-            <div class="table-container">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Descrição</th>
-                            <th>Data</th>
-                            <th>Tipo</th>
-                            <th>Valor</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr>
-                            <td>Mensalidade - Mariana Oliveira</td>
-                            <td>02/12/2026</td>
-                            <td>Receita</td>
-                            <td>R$ 129,90</td>
-                            <td>Pago</td>
-                        </tr>
-
-                        <tr>
-                            <td>Conta de energia</td>
-                            <td>01/12/2026</td>
-                            <td>Despesa</td>
-                            <td>R$ 850,00</td>
-                            <td>Pago</td>
-                        </tr>
-
-                        <tr>
-                            <td>Mensalidade - Lucas Santos</td>
-                            <td>01/12/2026</td>
-                            <td>Receita</td>
-                            <td>R$ 89,90</td>
-                            <td>Pendente</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-        
-        </section>
     `;
 }
 
