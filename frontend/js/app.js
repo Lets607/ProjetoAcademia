@@ -209,7 +209,13 @@ const pages = {
     title: 'Relatórios gerenciais',
     subtitle: 'Acompanhe os indicadores e o desempenho da rede AXIS.',
     render: () => renderRelatorios()
-},
+    },
+
+    franquias: {
+    title: 'Franquias',
+    subtitle: 'Acompanhe as unidades da rede AXIS.',
+    render: () => renderFranquias()
+    },
 
 };
 
@@ -916,6 +922,87 @@ function renderRelatorios() {
 
         <p class="empty-table">
             Todos os dados apresentados são fictícios e destinados
+            exclusivamente à demonstração da interface.
+        </p>
+    `;
+}
+
+function renderFranquias() {
+    return `
+        <div class="page-heading">
+            <h2>Franquias</h2>
+            <p>Visão geral das unidades da rede AXIS.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-info">
+                    <span>Total de unidades</span>
+                    <h3>3</h3>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-info">
+                    <span>Unidades ativas</span>
+                    <h3>2</h3>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-info">
+                    <span>Em implantação</span>
+                    <h3>1</h3>
+                </div>
+            </article>
+
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Unidades cadastradas</h3>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Unidade</th>
+                            <th>Responsável</th>
+                            <th>Alunos</th>
+                            <th>Situação</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>AXIS Centro</td>
+                            <td>Responsável demonstrativo</td>
+                            <td>520</td>
+                            <td><span class="status active">Ativa</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>AXIS Norte</td>
+                            <td>Responsável demonstrativo</td>
+                            <td>380</td>
+                            <td><span class="status active">Ativa</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>AXIS Sul</td>
+                            <td>Não definido</td>
+                            <td>--</td>
+                            <td><span class="status pending">Em implantação</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="empty-table">
+            Os dados apresentados são fictícios e destinados
             exclusivamente à demonstração da interface.
         </p>
     `;
