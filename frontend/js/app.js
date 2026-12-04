@@ -663,7 +663,7 @@ function renderFinanceiro() {
                         </tr>
 
                         <tr>
-                            <td>Mensalidade - Lucas Santos</td>
+                            <td>Mensalidade - Rogério Teixeira</td>
                             <td>01/12/2026</td>
                             <td>Receita</td>
                             <td>R$ 89,90</td>
