@@ -743,9 +743,6 @@ function renderFinanceiro() {
                 </table>
             </div>
 
-            <p class="empty-table">
-                Dados fictícios para demonstração da interface.
-            </p>
         </section>
     `;
 }
@@ -803,9 +800,6 @@ function renderTurmas() {
                 </table>
             </div>
 
-            <p class="empty-table">
-                Dados fictícios para demonstração da interface.
-            </p>
         </section>
     `;
 }
