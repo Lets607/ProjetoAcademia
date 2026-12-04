@@ -185,7 +185,7 @@ const pages = {
     title: 'Contratos',
     subtitle: 'Consulte os contratos dos alunos.',
     render: () => renderContratos()
-    },
+    }
 
 
 };
