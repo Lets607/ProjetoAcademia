@@ -175,6 +175,12 @@ const pages = {
         render: () => renderAlunos()
     },
 
+    agenda: {
+    title: 'Agenda',
+    subtitle: 'Acompanhe as aulas e os agendamentos.',
+    render: () => renderAgenda()
+},
+
 
 };
 
@@ -401,6 +407,119 @@ function renderAlunos() {
     `;
 }
 
+function renderAgenda() {
+    return `
+        <div class="page-heading">
+            <h2>Agenda</h2>
+            <p>Consulte as aulas e os agendamentos da academia.</p>
+        </div>
+
+        <section class="panel">
+    <div class="panel-heading">
+        <h3>Nova aula</h3>
+    </div>
+
+    <form id="form-aula" class="form-grid">
+
+        <div class="form-group">
+            <label for="modalidade-aula">ID da modalidade *</label>
+            <input type="number" id="modalidade-aula"
+                name="modalidade_id" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="professor-aula">ID do professor *</label>
+            <input type="number" id="professor-aula"
+                name="professor_id" min="1" required>
+        </div>
+
+        <div class="form-group">
+            <label for="inicio-aula">Início *</label>
+            <input type="datetime-local" id="inicio-aula"
+                name="inicio" required>
+        </div>
+
+        <div class="form-group">
+            <label for="fim-aula">Fim *</label>
+            <input type="datetime-local" id="fim-aula"
+                name="fim" required>
+        </div>
+
+        <div class="form-group">
+            <label for="vagas-aula">Quantidade de vagas *</label>
+            <input type="number" id="vagas-aula"
+                name="quantidade_vagas" min="1" required>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="primary-button">
+                Cadastrar aula
+            </button>
+        </div>
+
+        <p id="mensagem-aula" role="status"></p>
+
+    </form>
+</section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Aulas cadastradas</h3>
+                <button class="primary-button" id="btn-nova-aula">
+                    Nova aula
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modalidade</th>
+                            <th>Professor</th>
+                            <th>Início</th>
+                            <th>Fim</th>
+                            <th>Vagas</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-aulas">
+                        <tr>
+                            <td colspan="6" class="empty-table">
+                                Carregando aulas...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Agendamentos</h3>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aula</th>
+                            <th>Observações</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-agendamentos">
+                        <tr>
+                            <td colspan="3" class="empty-table">
+                                Carregando agendamentos...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    `;
+}
+
 
 
 
@@ -596,6 +715,114 @@ async function carregarAlunos() {
     }
 }
 
+async function carregarAulas() {
+
+    const lista = document.getElementById('lista-aulas');
+
+    if (!lista) return;
+
+    try {
+
+        const resposta = await fetch(`${API_URL}/aulas`);
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.sucesso) {
+            throw new Error(
+                dados.erro || dados.mensagem || 'Não foi possível consultar as aulas.'
+            );
+        }
+
+        const aulas = dados.aulas || [];
+
+        if (aulas.length === 0) {
+            lista.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty-table">
+                        Nenhuma aula cadastrada.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        lista.innerHTML = aulas.map(aula => `
+            <tr>
+                <td>${escaparHTML(aula.modalidade)}</td>
+                <td>${escaparHTML(aula.professor)}</td>
+                <td>${escaparHTML(aula.inicio)}</td>
+                <td>${escaparHTML(aula.fim)}</td>
+                <td>${escaparHTML(aula.quantidade_vagas)}</td>
+                <td>${escaparHTML(aula.status)}</td>
+            </tr>
+        `).join('');
+
+    } catch (erro) {
+
+        lista.innerHTML = `
+            <tr>
+                <td colspan="6" class="empty-table">
+                    Não foi possível carregar as aulas.
+                </td>
+            </tr>
+        `;
+
+        console.error('Erro ao carregar aulas:', erro);
+    }
+}
+
+async function carregarAgendamentos() {
+
+    const lista = document.getElementById('lista-agendamentos');
+
+    if (!lista) return;
+
+    try {
+
+        const resposta = await fetch(`${API_URL}/agendamentos`);
+        const dados = await resposta.json();
+
+        if (!resposta.ok || !dados.sucesso) {
+            throw new Error(
+                dados.erro || dados.mensagem ||
+                'Não foi possível consultar os agendamentos.'
+            );
+        }
+
+        const agendamentos = dados.agendamentos || [];
+
+        if (agendamentos.length === 0) {
+            lista.innerHTML = `
+                <tr>
+                    <td colspan="3" class="empty-table">
+                        Nenhum agendamento encontrado.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        lista.innerHTML = agendamentos.map(agendamento => `
+            <tr>
+                <td>Aula #${escaparHTML(agendamento.aula_id)}</td>
+                <td>${escaparHTML(agendamento.observacoes || '—')}</td>
+                <td>${escaparHTML(agendamento.status)}</td>
+            </tr>
+        `).join('');
+
+    } catch (erro) {
+
+        lista.innerHTML = `
+            <tr>
+                <td colspan="3" class="empty-table">
+                    Não foi possível carregar os agendamentos.
+                </td>
+            </tr>
+        `;
+
+        console.error('Erro ao carregar agendamentos:', erro);
+    }
+}
+
 
 
 function escaparHTML(valor) {
@@ -643,7 +870,12 @@ function navigateTo(page) {
 
     if (page === 'alunos') {
     carregarAlunos();
-}
+    }
+
+    if (page === 'agenda') {
+         carregarAulas();
+        carregarAgendamentos();
+    }
 }
 
 document.querySelectorAll('.menu-item').forEach(button => {
@@ -742,6 +974,50 @@ content.addEventListener('submit', async function(event) {
 
     } catch (erro) {
         mensagem.textContent = erro.message;
+    }
+
+        //Formulario agendamento
+    if (formulario.id === 'form-aula') {
+
+        const mensagem = document.getElementById('mensagem-aula');
+
+        const dados = {
+            modalidade_id: Number(formulario.modalidade_id.value),
+            professor_id: Number(formulario.professor_id.value),
+            inicio: formulario.inicio.value,
+            fim: formulario.fim.value,
+            quantidade_vagas: Number(formulario.quantidade_vagas.value)
+        };
+
+        try {
+
+            const resposta = await fetch(`${API_URL}/aulas`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(dados)
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok || !resultado.sucesso) {
+                throw new Error(
+                    resultado.erro || 'Não foi possível cadastrar a aula.'
+                );
+            }
+
+            mensagem.textContent = 'Dados da aula recebidos e validados!';
+            mensagem.style.color = 'green';
+
+            formulario.reset();
+
+        } catch (erro) {
+
+            mensagem.textContent = erro.message;
+            mensagem.style.color = 'red';
+
+        }
     }
 });
 
