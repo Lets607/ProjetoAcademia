@@ -205,6 +205,12 @@ const pages = {
         render: () => renderTurmas()
     },
 
+    relatorios: {
+    title: 'Relatórios gerenciais',
+    subtitle: 'Acompanhe os indicadores e o desempenho da rede AXIS.',
+    render: () => renderRelatorios()
+},
+
 };
 
 function moduleCard(icon, title, description, page) {
@@ -801,6 +807,117 @@ function renderTurmas() {
             </div>
 
         </section>
+    `;
+}
+
+function renderRelatorios() {
+    return `
+        <div class="page-heading">
+            <h2>Relatórios gerenciais</h2>
+            <p>Indicadores e desempenho geral da rede AXIS.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <article class="stat-card">
+                <div class="stat-info">
+                    <span>Total de alunos</span>
+                    <h3>1.250</h3>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-info">
+                    <span>Professores</span>
+                    <h3>32</h3>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-info">
+                    <span>Unidades</span>
+                    <h3>3</h3>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-info">
+                    <span>Aulas realizadas</span>
+                    <h3>186</h3>
+                </div>
+            </article>
+
+        </div>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Desempenho mensal</h3>
+            </div>
+
+            <p>
+                Área reservada para visualização do desempenho
+                da academia ao longo dos meses.
+            </p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mês</th>
+                            <th>Alunos ativos</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr><td>Julho</td><td>980</td></tr>
+                        <tr><td>Agosto</td><td>1.050</td></tr>
+                        <tr><td>Setembro</td><td>1.100</td></tr>
+                        <tr><td>Outubro</td><td>1.160</td></tr>
+                        <tr><td>Novembro</td><td>1.200</td></tr>
+                        <tr><td>Dezembro</td><td>1.250</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="panel-heading">
+                <h3>Indicadores gerais</h3>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Indicador</th>
+                            <th>Resultado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Modalidade mais procurada</td>
+                            <td>Musculação</td>
+                        </tr>
+
+                        <tr>
+                            <td>Unidade com maior movimento</td>
+                            <td>Unidade Centro</td>
+                        </tr>
+
+                        <tr>
+                            <td>Taxa de ocupação das aulas</td>
+                            <td>85%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <p class="empty-table">
+            Todos os dados apresentados são fictícios e destinados
+            exclusivamente à demonstração da interface.
+        </p>
     `;
 }
 
